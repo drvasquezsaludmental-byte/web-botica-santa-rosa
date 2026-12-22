@@ -1,0 +1,185 @@
+:root {
+  --menta: #7FD1B9;
+  --menta-clara: #E9F7F2;
+  --gris: #2E3A3F;
+  --blanco: #FFFFFF;
+  --verde: #0F7B43;
+  --rojo: #A3261B;
+}
+
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+
+body {
+  margin: 0;
+  background: var(--blanco);
+  color: var(--gris);
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  font-size: 1.25rem;
+  line-height: 1.45;
+}
+
+h1, h2, p, ul, dl, dd, fieldset { margin: 0; padding: 0; }
+
+/* Cabecera con toldo de botica */
+.marca {
+  background: var(--menta);
+  padding: 1rem 1.25rem .75rem;
+  text-align: center;
+  font-size: 1.75rem;
+  font-weight: 800;
+  line-height: 1.2;
+}
+.toldo {
+  height: 22px;
+  background: radial-gradient(circle at 50% 0, var(--menta) 0 19px, transparent 20px) center top / 40px 22px repeat-x;
+}
+
+main, footer {
+  width: 100%;
+  max-width: 34rem;
+  margin: 0 auto;
+  padding: 0 1.25rem;
+}
+main { padding-top: 1rem; }
+
+h1 {
+  font-size: 1.9rem;
+  line-height: 1.15;
+  margin-bottom: 1.25rem;
+  text-wrap: balance;
+}
+
+/* Tarjeta del kit */
+.kit {
+  border: 3px solid var(--menta);
+  border-radius: 18px;
+  overflow: hidden;
+}
+.kit h2 {
+  background: var(--menta-clara);
+  padding: 1rem 1.1rem;
+  font-size: 1.5rem;
+  line-height: 1.25;
+}
+.precio { white-space: nowrap; }
+.kit-trae { padding: .9rem 1.1rem 0; font-weight: 700; }
+.kit ul { list-style: none; padding: 0 1.1rem .4rem; }
+.kit li { padding: .6rem 0; border-bottom: 1px solid #CFE3DC; }
+.kit li:last-child { border-bottom: 0; }
+.kit-ahorro {
+  background: var(--menta);
+  padding: .8rem 1.1rem;
+  font-weight: 700;
+}
+
+/* Formulario */
+form { margin-top: 2rem; }
+.campo { border: 0; min-width: 0; margin-bottom: 1.75rem; }
+.etiqueta {
+  display: block;
+  padding: 0;
+  margin-bottom: .6rem;
+  font-size: 1.4rem;
+  font-weight: 700;
+}
+.ayuda { margin-top: .5rem; font-size: 1.1rem; }
+.error { color: var(--rojo); font-weight: 700; }
+.error:not(:empty) { margin-top: .5rem; }
+
+button, input, select { font: inherit; color: inherit; }
+
+.contador { display: flex; gap: .75rem; }
+.contador button, .contador input {
+  height: 64px;
+  border: 2px solid var(--gris);
+  border-radius: 14px;
+  background: var(--blanco);
+  text-align: center;
+  font-weight: 700;
+}
+.contador button {
+  width: 72px;
+  background: var(--menta);
+  font-size: 2rem;
+  line-height: 1;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+.contador button:disabled { background: var(--blanco); opacity: .4; cursor: default; }
+.contador input { width: 88px; font-size: 1.75rem; }
+
+.opcion {
+  display: flex;
+  align-items: center;
+  gap: .9rem;
+  min-height: 64px;
+  padding: .75rem 1rem;
+  margin-bottom: .75rem;
+  border: 2px solid var(--gris);
+  border-radius: 14px;
+  cursor: pointer;
+}
+.opcion input { width: 26px; height: 26px; margin: 0; flex: none; accent-color: var(--gris); }
+.opcion:has(input:checked) { background: var(--menta); font-weight: 700; }
+
+select {
+  width: 100%;
+  height: 64px;
+  padding: 0 .9rem;
+  border: 2px solid var(--gris);
+  border-radius: 14px;
+  background: var(--blanco);
+}
+
+.boton {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  min-height: 68px;
+  padding: .75rem 1rem;
+  border: 0;
+  border-radius: 14px;
+  color: var(--blanco);
+  font-size: 1.4rem;
+  font-weight: 700;
+  text-align: center;
+  text-decoration: none;
+  cursor: pointer;
+}
+.boton-ver { background: var(--gris); }
+.boton-whatsapp { background: var(--verde); }
+
+:focus-visible { outline: 4px solid var(--verde); outline-offset: 3px; }
+
+/* Resumen */
+.resumen {
+  margin-top: 1.75rem;
+  padding: 1.1rem;
+  border-radius: 18px;
+  background: var(--menta-clara);
+  scroll-margin-top: 1rem;
+}
+.resumen:focus { outline: none; }
+.resumen h2 { font-size: 1.5rem; margin-bottom: .4rem; }
+.resumen dl { margin-bottom: 1.1rem; }
+.resumen dl div {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 1rem;
+  padding: .55rem 0;
+}
+.resumen dd { font-weight: 700; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.resumen small { display: block; font-size: 1.05rem; }
+.resumen .total { border-top: 2px solid var(--gris); margin-top: .4rem; font-size: 1.6rem; font-weight: 800; }
+
+/* Aviso al pie */
+.aviso {
+  padding: 1rem 1.1rem;
+  border: 3px solid var(--gris);
+  border-radius: 14px;
+  font-weight: 600;
+}
+footer { padding-top: 2.25rem; padding-bottom: 2.5rem; }

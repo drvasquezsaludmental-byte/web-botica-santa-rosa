@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="es-PE">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#7FD1B9">
+  <meta name="description" content="Pide el Kit Verano Protegido de la Botica Santa Rosa por WhatsApp.">
+  <title>Pide tu Kit Verano Protegido | Botica Santa Rosa</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="cabecera">
+    <p class="marca">Botica Santa Rosa</p>
+    <div class="toldo" aria-hidden="true"></div>
+  </header>
+
+  <main>
+    <h1>Pide tu Kit Verano Protegido</h1>
+
+    <noscript><p class="aviso">Para hacer tu pedido, activa JavaScript en tu navegador.</p></noscript>
+
+    <!-- Los precios y el contenido se llenan desde script.js -->
+    <section class="kit" aria-labelledby="kit-titulo">
+      <h2 id="kit-titulo"></h2>
+      <p class="kit-trae">Trae:</p>
+      <ul id="kit-contenido"></ul>
+      <p class="kit-ahorro" id="kit-ahorro"></p>
+    </section>
+
+    <form id="formulario" novalidate>
+      <div class="campo">
+        <label class="etiqueta" for="cantidad">¿Cuántos kits?</label>
+        <div class="contador">
+          <button type="button" id="menos" aria-label="Quitar un kit">−</button>
+          <input id="cantidad" type="text" inputmode="numeric" maxlength="2" value="1"
+                 autocomplete="off" aria-describedby="ayuda-cantidad error-cantidad">
+          <button type="button" id="mas" aria-label="Agregar un kit">+</button>
+        </div>
+        <p class="ayuda" id="ayuda-cantidad"></p>
+        <p class="error" id="error-cantidad" role="alert"></p>
+      </div>
+
+      <fieldset class="campo" aria-describedby="error-entrega">
+        <legend class="etiqueta">¿Cómo lo recibes?</legend>
+        <label class="opcion">
+          <input type="radio" name="entrega" value="recojo">
+          <span>Recojo en tienda</span>
+        </label>
+        <label class="opcion">
+          <input type="radio" name="entrega" value="delivery">
+          <span>Delivery</span>
+        </label>
+        <p class="error" id="error-entrega" role="alert"></p>
+      </fieldset>
+
+      <div class="campo" id="campo-distrito" hidden>
+        <label class="etiqueta" for="distrito">¿A qué distrito?</label>
+        <select id="distrito" aria-describedby="ayuda-distrito error-distrito">
+          <option value="">Elige tu distrito</option>
+        </select>
+        <p class="ayuda" id="ayuda-distrito"></p>
+        <p class="error" id="error-distrito" role="alert"></p>
+      </div>
+
+      <button type="submit" class="boton boton-ver">Ver mi pedido</button>
+    </form>
+
+    <section class="resumen" id="resumen" aria-labelledby="resumen-titulo" tabindex="-1" hidden>
+      <h2 id="resumen-titulo">Tu pedido</h2>
+      <dl>
+        <div><dt>Cantidad</dt><dd id="r-cantidad"></dd></div>
+        <div><dt>Subtotal</dt><dd id="r-subtotal"></dd></div>
+        <div><dt>Envío<small id="r-entrega"></small></dt><dd id="r-envio"></dd></div>
+        <div class="total"><dt>Total</dt><dd id="r-total"></dd></div>
+      </dl>
+      <a class="boton boton-whatsapp" id="whatsapp" target="_blank" rel="noopener">Pedir por WhatsApp</a>
+      <p class="ayuda">Se abrirá WhatsApp con tu pedido escrito. Solo tienes que enviarlo.</p>
+    </section>
+  </main>
+
+  <footer>
+    <p class="aviso">Precios referenciales. Consulta con nuestro químico farmacéutico. Esta página no reemplaza una consulta médica.</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
